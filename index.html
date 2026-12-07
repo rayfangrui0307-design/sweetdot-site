@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sweetdot: A Private Map for Couples</title>
+<meta name="description" content="Sweetdot is a private map for couples. See where your person is, walk each other home at night, and send a fuzzy little sticker when you miss them. Coming soon to iPhone.">
+<link rel="canonical" href="https://sweetdot.app/">
+<meta name="theme-color" content="#FFF6EC">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sweetdot">
+<meta property="og:title" content="Sweetdot: A Private Map for Couples">
+<meta property="og:description" content="Sweetdot is a private map for couples. See where your person is, walk each other home at night, and send a fuzzy little sticker when you miss them. Coming soon to iPhone.">
+<meta property="og:url" content="https://sweetdot.app/">
+<meta property="og:image" content="https://sweetdot.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sweetdot. Your favorite dot on the map. A phone showing a city map with two people on it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Sweetdot", "url": "https://sweetdot.app/", "logo": "https://sweetdot.app/icon-512.png", "email": "hello@sweetdot.app", "legalName": "Shanghai Pellucid Information Technology Co., Ltd."}</script>
+<style>
+@font-face{font-family:"Gabarito";font-style:normal;font-weight:500 900;font-display:swap;src:url(fonts/gabarito-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}.mail a{color:inherit;text-decoration:none}
+/* Layout: a cream ground carrying big rounded "world" panels. Every picture is a real screen of the app
+   or the app's own fuzzy art, cut out and layered over a tilted city map with two dots on it. */
+:root{
+  --cream:#FFF6EC; --paper:#FFFDF9; --ink:#2A1420; --ink2:#6F5660; --ink3:#9A858E; --line:rgba(42,20,32,.12);
+  --orange:#E8591A; --tang:#FF7A3D; --coral:#FF6B5E; --amber:#FFA42E;
+  --peach:#FFE2CB; --blush:#FFDDD6; --lilac:#E9E1FF; --butter:#FFEDB8; --mint:#DDF2E3; --sky:#DCEAFF;
+  --night:#1A1130; --night2:#3B2468; --dusk:#B8456F; --sos:#D21F26; --sos2:#8C0E17;
+  --on-dark:#FFF3E6; --on-dark2:rgba(255,243,230,.72);
+  --display:"Gabarito","Avenir Next","Trebuchet MS",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gut:clamp(16px,3.2vw,40px); --r-xl:clamp(28px,3.4vw,48px); --r-lg:clamp(22px,2.4vw,34px);
+  --rx:58deg; --rz:-24deg;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--cream)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1360px;margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.eyebrow::before{content:"";flex:none;width:24px;height:12px;background:radial-gradient(circle at 6px 6px,var(--coral) 0 5.5px,transparent 6px),radial-gradient(circle at 17px 6px,var(--amber) 0 5.5px,transparent 6px)}
+.h2{font:900 clamp(34px,5.1vw,70px)/.96 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.lede{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--ink2);max-width:54ch;text-wrap:pretty}
+.fine{font-size:13.5px;color:var(--ink3)}
+.sec{padding-block:clamp(56px,7.6vw,112px)}
+.sec.tight{padding-block:clamp(12px,1.6vw,20px)}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:clamp(28px,4vw,52px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--body);padding:17px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn svg{flex:none}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:0 14px 28px -14px rgba(42,20,32,.7)}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 20px 34px -14px rgba(42,20,32,.75)}
+.btn-ghost{box-shadow:inset 0 0 0 1.5px rgba(42,20,32,.85);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:rgba(42,20,32,.06)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn.sm{padding:12px 18px;font-size:14.5px}
+
+/* announcement + nav */
+.bar{background:var(--ink);color:var(--on-dark);font-size:13.5px;font-weight:500;text-align:center}
+.bar .wrap{padding-block:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.live{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tang);box-shadow:0 0 0 0 rgba(255,122,61,.7);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,122,61,.7)}80%,100%{box-shadow:0 0 0 9px rgba(255,122,61,0)}}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:10px}
+.nav-in{display:flex;align-items:center;gap:20px;background:rgba(255,253,249,.84);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 14px 34px -22px rgba(90,40,20,.5)}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:900 23px/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.brand img{width:40px}
+.links{display:flex;gap:4px;margin-inline:auto}
+.links a{text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 13px;border-radius:999px;color:var(--ink2);transition:background .15s,color .15s}
+.links a:hover{background:rgba(42,20,32,.07);color:var(--ink)}
+.nav .btn{margin-left:auto}
+.links + .btn{margin-left:0}
+
+/* phone frame */
+.phone{--pw:300px;position:relative;flex:none;width:var(--pw);padding:calc(var(--pw)*.028);border-radius:calc(var(--pw)*.165);background:linear-gradient(145deg,#463540,#140b11 38%,#2c1d27);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2),0 44px 70px -34px rgba(70,25,15,.6),0 14px 26px -14px rgba(70,25,15,.4)}
+.phone img{width:100%;border-radius:calc(var(--pw)*.138)}
+.phone.cut{padding-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2),0 0 70px -20px rgba(70,25,15,.5)}
+.phone.cut img{border-bottom-left-radius:0;border-bottom-right-radius:0}
+
+/* tilted world */
+.world{position:absolute;inset:0;z-index:0;overflow:hidden;perspective:2000px;perspective-origin:62% 18%;pointer-events:none}
+.plane{position:absolute;left:var(--px,70%);top:var(--py,74%);width:2400px;height:2400px;margin:-1200px 0 0 -1200px;transform:rotateX(var(--rx)) rotateZ(var(--rz)) scale3d(calc(var(--ps,.74)*var(--k,1)),calc(var(--ps,.74)*var(--k,1)),calc(var(--ps,.74)*var(--k,1)));transform-style:preserve-3d;background:#F7DCC8 url(img/map-l.webp) center/100% 100% no-repeat}
+.world.over{z-index:1}
+.world.over .plane,.world.dark.over .plane{background:none}
+.world.dark .plane{background:#3A2452 url(img/map-d.webp) center/100% 100% no-repeat}
+.plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stand{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(calc(-1*var(--rz))) rotateX(calc(-1*var(--rx)))}
+.stand img{width:var(--s,120px)}
+.ground{position:absolute;width:var(--s,150px);height:var(--s,150px);margin:calc(var(--s,150px)/-2) 0 0 calc(var(--s,150px)/-2);border-radius:50%}
+.ground.shade{background:radial-gradient(closest-side,rgba(120,60,40,.34),rgba(120,60,40,0))}
+.ground.glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 0%,transparent))}
+.ground.ring{border:5px solid var(--c);opacity:0;animation:ring 3.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.ball{display:block;width:var(--s,70px);height:var(--s,70px);border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.4) 7% 15%,rgba(255,255,255,0) 16%),radial-gradient(circle at 42% 36%,var(--c1),var(--c2) 72%);box-shadow:inset -7px -10px 16px rgba(130,30,10,.28),0 10px 18px -8px rgba(120,40,20,.6)}
+.ball.c{--c1:#FF9A8C;--c2:#FF5A4D}
+.ball.a{--c1:#FFC661;--c2:#FF8E1F}
+.tag{display:block;white-space:nowrap;font:800 22px/1 var(--display);padding:11px 16px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 12px 20px -10px rgba(42,20,32,.6)}
+
+/* hero */
+.hero-sec{padding-top:6px}
+.hero{position:relative;border-radius:var(--r-xl);background:var(--peach);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(60% 70% at 8% 0%,rgba(255,244,230,.95),rgba(255,244,230,0) 70%),
+  linear-gradient(90deg,var(--peach) 0%,var(--peach) 40%,rgba(255,226,203,0) 62%),
+  linear-gradient(180deg,var(--peach) 0%,rgba(255,226,203,0) 36%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.hero-copy{padding:clamp(28px,5.2vw,76px);padding-right:clamp(12px,2vw,28px);align-self:center;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);align-items:flex-start}
+.hero h1{font:900 clamp(40px,5.6vw,78px)/.93 var(--display);letter-spacing:-.035em}
+.hero h1 .nw{white-space:nowrap}
+.hero .lede{max-width:30em}
+.fullstop{display:inline-block;position:relative;width:.21em;height:.21em;margin-left:.05em;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFE0BF 0 14%,var(--tang) 48%,var(--orange))}
+.fullstop::after{content:"";position:absolute;inset:0;border-radius:50%;border:.03em solid var(--tang);animation:ring 2.6s ease-out infinite}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;max-width:430px;font-size:14px;font-weight:600;color:var(--ink2)}
+.facts li{display:inline-flex;align-items:center;gap:7px;background:rgba(255,253,249,.7);border:1px solid rgba(42,20,32,.08);padding:6px 12px 6px 8px;border-radius:999px}
+.facts img{width:22px;height:22px;object-fit:contain}
+.stage{position:relative;min-height:calc(730px*var(--k,1))}
+.rig{position:absolute;left:50%;bottom:0;width:0;height:0;transform:scale(var(--k,1));transform-origin:50% 100%}
+.rig .phone{position:absolute;left:calc(var(--pw)/-2);bottom:0}
+.fl{position:absolute;max-width:none;filter:drop-shadow(0 18px 22px rgba(80,30,20,.3));animation:bob 6.5s ease-in-out infinite}
+.fl.b2{animation-duration:8s;animation-delay:-2.5s}
+.fl.b3{animation-duration:7.2s;animation-delay:-4s}
+.fl.soft{filter:drop-shadow(0 12px 14px rgba(80,30,20,.22))}
+.f-note{left:-316px;bottom:352px;width:158px;rotate:-8deg}
+.f-notif{left:-8px;bottom:498px;width:316px;rotate:3.5deg}
+.f-miss{left:214px;bottom:546px;width:92px;rotate:14deg}
+.f-dist{left:160px;bottom:120px;width:150px;rotate:7deg}
+.n-chat{left:-306px;bottom:318px;width:272px;rotate:-4deg;filter:drop-shadow(0 18px 22px rgba(10,4,30,.5))}
+.n-lock{left:104px;bottom:470px;width:196px;rotate:6deg}
+.n-shoe{left:-306px;bottom:92px;width:128px;rotate:-10deg}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -11px}}
+
+/* ticker */
+.tick{overflow:hidden;padding-block:clamp(22px,3vw,34px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tick-track{display:flex;align-items:center;gap:22px;width:max-content}
+.tick-track.go{animation:slide 60s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.tick .chip{flex:none;font:700 clamp(17px,1.7vw,22px)/1 var(--display);padding:13px 20px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.tick .chip.o{background:var(--ink);color:var(--paper);border-color:transparent}
+.tick img{flex:none;width:clamp(48px,5vw,66px)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.card{position:relative;border-radius:var(--r-lg);overflow:hidden;padding:clamp(20px,2.3vw,32px);display:flex;flex-direction:column;gap:22px;isolation:isolate;min-width:0}
+.card h3{font:800 clamp(23px,2.2vw,31px)/1.04 var(--display);letter-spacing:-.02em}
+.card p{margin-top:8px;color:var(--ink2);font-size:15.5px;line-height:1.5;max-width:40ch}
+.card .txt{margin-top:auto}
+.card.see{grid-column:span 5;grid-row:span 2;background:var(--peach)}
+.card.stat{grid-column:span 7;background:var(--butter)}
+.card.places{grid-column:span 4;background:var(--mint)}
+.card.both{grid-column:span 3;background:var(--lilac)}
+.win{position:relative;flex:1;min-height:380px;border-radius:calc(var(--r-lg) - 8px);overflow:hidden;box-shadow:0 0 0 6px rgba(255,253,249,.7),0 24px 40px -24px rgba(90,40,20,.5)}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.pill{position:absolute;z-index:2;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);padding:8px 12px;border-radius:999px;box-shadow:0 6px 14px -8px rgba(42,20,32,.5)}
+.stat .frags{position:relative;flex:1;min-height:210px;display:grid;place-items:center}
+.stat .frags .frag{width:min(100%,520px);rotate:-2.5deg;filter:drop-shadow(0 20px 22px rgba(120,80,10,.28))}
+.stat .frags .st1{position:absolute;right:4%;top:-6%;width:clamp(70px,8vw,108px);rotate:12deg}
+.stat .frags .st2{position:absolute;left:2%;bottom:-4%;width:clamp(56px,6vw,84px);rotate:-14deg}
+.spots{flex:1;display:flex;align-items:flex-end;justify-content:space-around;gap:6px;min-height:150px;padding-top:8px}
+.spots figure{display:flex;flex-direction:column;align-items:center;gap:6px}
+.spots img{height:clamp(58px,6vw,84px);width:auto;filter:drop-shadow(0 10px 8px rgba(30,90,50,.22))}
+.spots figcaption,.lab{font:700 13.5px/1 var(--body);background:var(--paper);padding:7px 11px;border-radius:999px;box-shadow:0 4px 10px -6px rgba(42,20,32,.5)}
+.note-row{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:18px;padding:10px 14px 10px 10px;font-size:14px;line-height:1.3;box-shadow:0 10px 20px -14px rgba(30,90,50,.6)}
+.note-row img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px var(--tang)}
+.note-row b{display:block}
+.note-row span{color:var(--ink3);font-size:12.5px}
+.both .duo{position:relative;flex:1;min-height:190px;padding-bottom:40px}
+.both .duo .mapc{border-radius:20px;box-shadow:0 0 0 5px rgba(255,253,249,.7),0 18px 30px -20px rgba(60,30,120,.6);width:100%;aspect-ratio:5/3.4;object-fit:cover}
+.both .duo .tg{position:absolute;left:-5%;bottom:-4px;width:168%;max-width:none;filter:drop-shadow(0 12px 14px rgba(60,30,120,.3));rotate:-2deg}
+
+/* night: walk me home */
+.night{position:relative;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;color:var(--on-dark);background:var(--night)}
+.night::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(70% 90% at 100% 0%,rgba(199,82,122,.75) 0%,rgba(199,82,122,0) 60%),
+  radial-gradient(50% 70% at 0% 100%,rgba(120,60,170,.5) 0%,rgba(120,60,170,0) 60%),
+  linear-gradient(270deg,var(--night) 0%,rgba(26,17,48,.97) 47%,rgba(26,17,48,0) 68%),
+  linear-gradient(180deg,rgba(26,17,48,.9) 0%,rgba(26,17,48,0) 34%)}
+.night .world{--px:30%;--py:76%;perspective-origin:38% 18%}
+.night-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.night-copy{padding:clamp(28px,5.2vw,76px);padding-left:clamp(12px,2vw,32px);align-self:center;display:flex;flex-direction:column;gap:clamp(18px,2vw,24px);align-items:flex-start}
+.night .eyebrow{color:#FFB37A}
+.night .lede{color:var(--on-dark2)}
+.night .fine{color:rgba(255,243,230,.55)}
+.osm{position:absolute;z-index:3;left:14px;bottom:10px;font:500 10.5px/1 var(--body);color:rgba(42,20,32,.62);text-decoration:none;background:rgba(255,253,249,.62);padding:5px 8px;border-radius:999px}
+.osm:hover{text-decoration:underline}
+.night .osm{left:auto;right:14px;color:rgba(255,243,230,.7);background:rgba(26,17,48,.55)}
+.steps{display:grid;gap:0;counter-reset:s;margin-top:4px}
+.steps li{position:relative;counter-increment:s;padding:0 0 22px 56px;font-size:16.5px;line-height:1.45;color:var(--on-dark2)}
+.steps li:last-child{padding-bottom:0}
+.steps li b{display:block;font:800 21px/1.15 var(--display);color:var(--on-dark);letter-spacing:-.01em;margin-bottom:3px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 var(--display);background:linear-gradient(145deg,var(--amber),var(--orange));color:#2A1420}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:40px;bottom:2px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,243,230,.5) 0 4px,transparent 4px 9px)}
+
+/* together reel */
+.head-row{flex-direction:row;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.head-row > div:first-child{display:flex;flex-direction:column;gap:18px;align-items:flex-start;min-width:0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+.arrows button:hover{background:var(--ink);color:var(--paper)}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(12px,1.5vw,20px)}
+.pcard{position:relative;border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;min-height:540px;min-width:0;scroll-snap-align:start;isolation:isolate}
+.pcard .txt{padding:clamp(20px,2.2vw,30px);padding-bottom:18px}
+.pcard h3{font:800 clamp(23px,2.1vw,30px)/1.04 var(--display);letter-spacing:-.02em}
+.pcard p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.pcard.c1{background:var(--lilac)} .pcard.c2{background:var(--butter)} .pcard.c3{background:var(--blush)}
+.pcard.c4{background:linear-gradient(200deg,#C7527A -10%,#3B2468 45%,var(--night) 100%);color:var(--on-dark)}
+.pcard.c4 p{color:var(--on-dark2)}
+.peek{margin-top:auto;height:340px;display:flex;justify-content:center;overflow:hidden;padding-top:8px}
+.peek .phone{--pw:232px;align-self:flex-start}
+.fragstack{margin-top:auto;position:relative;padding:0 clamp(16px,1.8vw,24px) clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;align-items:center}
+.fragstack img{filter:drop-shadow(0 14px 16px rgba(20,8,40,.35))}
+.c2 .fragstack{padding-bottom:30px}
+.c2 .f527{rotate:-3deg;width:100%;filter:drop-shadow(0 18px 20px rgba(120,80,10,.3))}
+.c2 .deco,.c4 .deco{display:flex;justify-content:center;gap:14px;margin-bottom:6px}
+.c2 .deco img{height:74px;width:auto;filter:drop-shadow(0 10px 8px rgba(120,80,10,.25))}
+.c4 .deco{gap:18px;margin-bottom:12px} .c4 .deco img{height:66px;width:auto;filter:drop-shadow(0 12px 10px rgba(10,0,30,.45))}
+.c2 .deco img:nth-child(1),.c4 .deco img:nth-child(1){rotate:-10deg} .c2 .deco img:nth-child(3),.c4 .deco img:nth-child(3){rotate:9deg}
+
+/* stickers */
+.fuzz{margin-top:clamp(12px,1.5vw,20px);border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(22px,3.4vw,52px);overflow:hidden}
+.fuzz h3{font:900 clamp(28px,3.4vw,46px)/1 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.fuzz p{margin-top:14px;color:var(--ink2);max-width:40ch}
+.fuzz .frag{margin-top:22px;width:min(100%,380px);filter:drop-shadow(0 14px 18px rgba(20,8,40,.3));rotate:-1.5deg}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,14px);align-items:center;justify-items:center}
+.wall button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:28%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.wall button:hover{transform:scale(1.14) rotate(var(--t,-6deg))}
+.wall button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wall button:nth-child(3n+1) img{rotate:-7deg}.wall button:nth-child(3n) img{rotate:6deg}
+.wall img{width:78%;filter:drop-shadow(0 10px 8px rgba(90,40,20,.2));pointer-events:none}
+.wall button.pop img{animation:pop .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-12deg)}70%{transform:scale(.9) rotate(6deg)}100%{transform:scale(1)}}
+
+/* emergency */
+.alarm{position:relative;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(80% 100% at 15% 50%,#F0454C 0%,rgba(240,69,76,0) 62%),linear-gradient(120deg,var(--sos) 0%,var(--sos2) 100%)}
+.alarm::before{content:"";position:absolute;z-index:0;left:clamp(-260px,-12vw,-120px);top:50%;width:clamp(620px,62vw,900px);aspect-ratio:1;translate:0 -50%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.1) 0 2px,transparent 2px 64px);pointer-events:none}
+.alarm-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(28px,5vw,72px)}
+.alarm-phone{display:flex;justify-content:center}
+.alarm-phone .phone{--pw:clamp(230px,24vw,310px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25),0 50px 80px -30px rgba(60,0,5,.8)}
+.alarm-copy{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px);align-items:flex-start}
+.alarm .eyebrow{color:#FFD9C2}
+.alarm .eyebrow::before{background:radial-gradient(circle at 6px 6px,#fff 0 5.5px,transparent 6px),radial-gradient(circle at 17px 6px,#FFD9C2 0 5.5px,transparent 6px)}
+.alarm .lede{color:rgba(255,255,255,.86)}
+.points{display:grid;gap:12px;font-size:16.5px;line-height:1.45}
+.points li{position:relative;padding-left:34px;color:rgba(255,255,255,.92)}
+.points li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.2 11.4l3.1 3.1 6.5-6.9' fill='none' stroke='%23D21F26' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.nums li{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:9px 14px;border-radius:14px;font-size:13.5px;color:rgba(255,255,255,.9)}
+.nums b{font:800 22px/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+
+/* privacy */
+.priv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center}
+.priv-copy{display:flex;flex-direction:column;gap:clamp(18px,2vw,24px);align-items:flex-start}
+.promises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px) clamp(18px,3vw,40px);margin-top:10px}
+.promises li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start}
+.promises img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(90,40,20,.2))}
+.promises h3{font:800 20px/1.1 var(--display);letter-spacing:-.01em}
+.promises p{margin-top:5px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.priv-vis{position:relative;display:flex;justify-content:center;padding-block:clamp(20px,3vw,44px)}
+.priv-vis::before{content:"";position:absolute;inset:6% 4%;border-radius:44% 56% 52% 48%/50% 44% 56% 50%;background:var(--lilac);z-index:-1}
+.priv-vis .phone{--pw:clamp(230px,24vw,310px)}
+.priv-vis .k1{position:absolute;right:max(2%,calc(50% - 250px));top:6%;width:clamp(84px,9vw,128px);rotate:12deg}
+.priv-vis .k2{position:absolute;left:max(0%,calc(50% - 270px));bottom:9%;width:clamp(72px,8vw,110px);rotate:-10deg}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.faq-head{display:flex;flex-direction:column;gap:18px;align-items:flex-start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px)}
+.mail{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 17px/1 var(--body);background:var(--paper);border:1px solid var(--line);padding:8px 8px 8px 16px;border-radius:999px;color:var(--ink)}
+.mail span{user-select:all}
+.mail button{border:0;background:var(--ink);color:var(--paper);font:700 13px/1 var(--body);padding:9px 13px;border-radius:999px;cursor:pointer}
+.qa{border-top:1.5px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 2px;font:800 clamp(18px,1.7vw,22px)/1.2 var(--display);letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 9v12M9 15h12' stroke='%232A1420' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;transition:rotate .2s}
+.qa details[open] summary::after{rotate:45deg;background-color:var(--tang)}
+.qa details p{padding:0 48px 22px 2px;color:var(--ink2);max-width:62ch}
+
+/* finale */
+.finale{position:relative;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;text-align:center;color:var(--on-dark);padding:clamp(48px,8vw,120px) clamp(20px,4vw,60px);display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.2vw,28px);background:radial-gradient(70% 90% at 50% 118%,#FFB05A 0%,#FF7A3D 26%,rgba(255,122,61,0) 62%),radial-gradient(60% 70% at 88% 10%,#C7527A 0%,rgba(199,82,122,0) 60%),linear-gradient(180deg,var(--night) 0%,#3B2468 62%,#8A3B78 100%)}
+.finale .mark{width:clamp(120px,14vw,190px);filter:drop-shadow(0 24px 30px rgba(10,0,30,.5))}
+.finale h2{font:900 clamp(48px,9vw,132px)/.9 var(--display);letter-spacing:-.04em}
+.finale p{color:var(--on-dark2);max-width:46ch;font-size:clamp(17px,1.5vw,20px)}
+.finale .mail{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.finale .mail button{background:#fff;color:var(--ink)}
+.finale .deco{position:absolute;z-index:-1;filter:drop-shadow(0 16px 18px rgba(10,0,30,.45));animation:bob 7s ease-in-out infinite}
+.finale .d1{left:6%;top:16%;width:clamp(64px,9vw,128px);rotate:-14deg}
+.finale .d2{right:7%;top:22%;width:clamp(60px,8vw,116px);rotate:12deg;animation-delay:-3s}
+.finale .d3{left:11%;bottom:12%;width:clamp(56px,7.5vw,108px);rotate:10deg;animation-delay:-1.5s}
+.finale .d4{right:12%;bottom:14%;width:clamp(56px,8vw,112px);rotate:-8deg;animation-delay:-4.5s}
+
+/* footer */
+.foot{margin-top:clamp(40px,6vw,80px);background:var(--ink);color:var(--on-dark);overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.7fr));gap:clamp(24px,4vw,56px);padding-block:clamp(40px,5vw,72px) 28px}
+.foot .brand{color:var(--on-dark);font-size:28px}
+.foot .brand img{width:50px}
+.foot p,.foot li{font-size:14.5px;line-height:1.6;color:var(--on-dark2)}
+.foot h3{font:700 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,243,230,.5);margin-bottom:14px}
+.foot ul{display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot .soon{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,243,230,.12);padding:3px 7px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.foot .site-note{max-width:88ch;font-size:12.5px;line-height:1.6;color:rgba(255,243,230,.5);padding-bottom:10px}
+.foot .site-note a{text-decoration:underline}
+.foot .site-note:last-of-type{padding-bottom:18px}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid rgba(255,243,230,.14);padding-block:20px;font-size:13px;color:rgba(255,243,230,.55)}
+.wordmark{display:block;font:900 clamp(72px,22.5vw,400px)/.74 var(--display);letter-spacing:-.05em;text-align:center;white-space:nowrap;background:linear-gradient(180deg,rgba(255,243,230,.2),rgba(255,243,230,0) 86%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:.06em;margin-bottom:-.12em;user-select:none}
+
+/* responsive */
+@media (max-width:1180px){
+  .hero,.night{--k:.86}
+  .f-note{left:-298px}
+  .n-chat{left:-290px;width:262px} .n-shoe{left:-280px}
+  .links a{padding:10px 9px}
+}
+@media (max-width:980px){
+  .links{display:none}
+  .hero,.night{--k:.8}
+  .hero-grid,.night-grid{grid-template-columns:minmax(0,1fr)}
+  .world.over{display:none}
+  .hero-copy{padding:clamp(26px,6vw,56px) clamp(22px,5vw,48px) 0}
+  .night-copy{padding:clamp(26px,6vw,56px) clamp(22px,5vw,48px) 0;order:-1}
+  .hero::before{background:linear-gradient(180deg,var(--peach) 0%,var(--peach) 46%,rgba(255,226,203,0) 68%)}
+  .night::before{background:radial-gradient(90% 50% at 100% 0%,rgba(199,82,122,.7) 0%,rgba(199,82,122,0) 60%),linear-gradient(180deg,var(--night) 0%,rgba(26,17,48,.97) 55%,rgba(26,17,48,0) 76%)}
+  .world{--px:50%;--py:80%;perspective-origin:50% 30%}
+  .night .world{--px:50%;--py:82%;perspective-origin:50% 30%}
+  .card.see{grid-column:span 12;grid-row:auto}
+  .card.stat{grid-column:span 12}
+  .card.places,.card.both{grid-column:span 6}
+  .win{min-height:0;flex:none;aspect-ratio:16/11}
+  .reel{grid-auto-columns:min(78vw,330px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(var(--gut),env(safe-area-inset-left,0px)));padding-inline:max(var(--gut),env(safe-area-inset-left,0px));scroll-padding-inline:max(var(--gut),env(safe-area-inset-left,0px))}
+  .reel::-webkit-scrollbar{display:none}
+  .fuzz,.alarm-grid,.priv,.faq{grid-template-columns:minmax(0,1fr)}
+  .faq-head{position:static}
+  .priv-vis{order:-1}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid > :first-child{grid-column:1/-1}
+}
+@media (min-width:981px){.head-row > .arrows{display:none}}
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar{font-size:12.5px}
+  .bar .wrap{justify-content:flex-start;text-align:left}
+  .hero,.night{--k:.72}
+  .f-note{left:-238px;bottom:372px;width:142px}
+  .f-notif{left:-62px;bottom:506px;width:298px}
+  .f-miss{left:150px;bottom:560px;width:80px}
+  .f-dist{left:96px;bottom:128px;width:140px}
+  .n-chat{left:-246px;bottom:300px;width:236px}
+  .n-lock{left:64px;bottom:486px;width:172px}
+  .n-shoe{left:-242px;bottom:96px;width:112px}
+  .both .duo .tg{width:112%;left:-6%}
+  .finale .d3,.finale .d4{display:none}
+  .finale .d1{left:3%;top:5%} .finale .d2{right:3%;top:8%}
+  .card.places,.card.both{grid-column:span 12}
+  .promises{grid-template-columns:minmax(0,1fr)}
+  .wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cta-row .btn{flex:1 1 auto}
+  .qa details p{padding-right:8px}
+  .nav .btn.sm{padding:11px 15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ground.ring,.fullstop::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span class="live"></span><span>Coming soon to iPhone in the US, Canada, Australia, New Zealand and Singapore</span></div></div>
+
+<header class="nav"><div class="wrap"><div class="nav-in">
+  <a class="brand" href="#top" aria-label="Sweetdot, back to top"><img src="img/logo.webp" width="541" height="360" alt=""><span>Sweetdot</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#map">The map</a><a href="#walk">Walk me home</a><a href="#together">Together</a><a href="#sos">Emergency</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-ink sm" href="#get">Coming soon</a>
+</div></div></header>
+
+<main id="top">
+
+<!-- hero -->
+<section class="hero-sec"><div class="wrap"><div class="hero">
+  <div class="world" aria-hidden="true"><div class="plane" id="hp"></div></div>
+  <div class="world over" aria-hidden="true"><div class="plane">
+    <svg viewBox="0 0 2400 2400" fill="none"><path d="M897 1286 C1200 1392 1430 1043 1742 1149" stroke="#FFF7EE" stroke-width="22" stroke-linecap="round" opacity=".92"/><path d="M897 1286 C1200 1392 1430 1043 1742 1149" stroke="#FF6A3D" stroke-width="11" stroke-linecap="round" stroke-dasharray="2 24"/></svg>
+    <i class="ground glow" style="left:897px;top:1286px;--s:250px;--c:#FF5A4D"></i><i class="ground ring" style="left:897px;top:1286px;--s:230px;--c:#FF5A4D"></i>
+    <i class="ground glow" style="left:1742px;top:1149px;--s:250px;--c:#FF8E1F"></i><i class="ground ring" style="left:1742px;top:1149px;--s:230px;--c:#FF8E1F;animation-delay:-1.6s"></i>
+    <i class="ground shade" style="left:845px;top:1187px;--s:200px"></i>
+    <span class="stand" style="left:1742px;top:1149px"><i class="ball a" style="--s:92px"></i></span>
+    <span class="stand" style="left:845px;top:1187px;--s:150px"><img src="img/i-home.webp" width="300" height="283" alt=""></span>
+    <span class="stand" style="left:897px;top:1286px"><i class="ball c" style="--s:92px"></i></span>
+  </div></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">The map for two</p>
+      <h1>Your favorite<br><span class="nw">dot on the map<span class="fullstop" aria-hidden="true"></span></span><span class="sr">.</span></h1>
+      <p class="lede">Sweetdot is a private map for couples. See where your person is, walk each other home at night, and send a fuzzy little sticker when you miss them.</p>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="#get"><svg width="16" height="20" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="1.2" y="1.2" width="13.6" height="17.6" rx="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M6 4.2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Coming soon to iPhone</a>
+        <a class="btn btn-ghost" href="#map">See what's inside</a>
+      </div>
+      <ul class="facts">
+        <li><img src="img/i-heart.webp" width="300" height="228" alt="">Made for couples</li>
+        <li><img src="img/i-lock.webp" width="257" height="300" alt="">Two people, nobody else</li>
+        <li><img src="img/i-check.webp" width="300" height="292" alt="">18 and over</li>
+      </ul>
+    </div>
+    <div class="stage"><div class="rig" style="left:50%">
+      <figure class="phone cut" style="--pw:372px"><img src="img/p-home.webp" width="788" height="1404" alt="The Sweetdot map in 3D. Leo's photo sits on Central Ave with the label At Work, 40 min. Below it a card reads Leo, 0.5 mi, battery 76%."></figure>
+      <img class="fl f-note" src="img/w-note.webp" width="312" height="312" alt="Home Screen widget with a note from Leo: Made it to work. Don't forget breakfast.">
+      <img class="fl b2 f-notif" src="img/c-notif.webp" width="742" height="138" alt="Notification: Leo sent you 26 stickers.">
+      <img class="fl soft b3 f-miss" src="img/s-miss.webp" width="260" height="182" alt="">
+      <img class="fl b3 f-dist" src="img/w-dist.webp" width="312" height="312" alt="Home Screen widget: two dots joined by a line, 0.5 mi, 3 min ago.">
+    </div></div>
+  </div>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
+</div></div></section>
+
+<!-- ticker -->
+<div class="tick" aria-hidden="true"><div class="tick-track">
+  <span class="chip">At Work · 40 min</span><img src="img/s-hug.webp" width="260" height="168" alt="">
+  <span class="chip o">0.5 mi apart</span><img src="img/s-face.webp" width="260" height="223" alt="">
+  <span class="chip">On the way home</span><img src="img/s-cuddle.webp" width="260" height="215" alt="">
+  <span class="chip">Made it to work. Don't forget breakfast</span><img src="img/s-poke.webp" width="260" height="153" alt="">
+  <span class="chip o">Walk me home · 13 min to go</span><img src="img/s-heart.webp" width="198" height="260" alt="">
+  <span class="chip">Together 527 days</span><img src="img/s-boo.webp" width="260" height="206" alt="">
+  <span class="chip">Got to the studio</span><img src="img/s-plead.webp" width="260" height="223" alt="">
+  <span class="chip o">At home, with you</span><img src="img/s-flat.webp" width="260" height="189" alt="">
+</div></div>
+
+<!-- the map -->
+<section class="sec" id="map"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The map</p>
+    <h2 class="h2">A whole city, and only two dots on it.</h2>
+    <p class="lede">Sweetdot has no friend lists and no circles. One person can see you, and you can see them. That is the whole network.</p>
+  </div>
+  <div class="bento">
+    <article class="card see">
+      <div class="win"><span class="pill"><span class="live"></span>Live</span><img src="img/c-map.webp" width="776" height="966" loading="lazy" alt="A 3D city map with Leo at work, a gym, home, and your own photo a few streets away."></div>
+      <div class="txt"><h3>See each other, live</h3><p>Where they are, what they're up to and how long they've been there. Right now it says At Work, 40 minutes.</p></div>
+    </article>
+    <article class="card stat">
+      <div class="frags">
+        <img class="frag" src="img/c-status.webp" width="730" height="114" loading="lazy" alt="Leo, 0.5 mi away, battery 76%, at work for 40 min, with a Stickers button.">
+        <img class="st1" src="img/s-hand.webp" width="260" height="138" loading="lazy" alt=""><img class="st2" src="img/i-phone.webp" width="175" height="300" loading="lazy" alt="">
+      </div>
+      <div class="txt"><h3>How far. How charged.</h3><p>Distance and battery sit next to their name, so you know their phone is about to die before it does.</p></div>
+    </article>
+    <article class="card places">
+      <div class="spots">
+        <figure><img src="img/i-home.webp" width="300" height="283" loading="lazy" alt=""><figcaption>Home</figcaption></figure>
+        <figure><img src="img/i-gym.webp" width="300" height="177" loading="lazy" alt=""><figcaption>Gym</figcaption></figure>
+        <figure><img src="img/i-work.webp" width="244" height="300" loading="lazy" alt=""><figcaption>Studio</figcaption></figure>
+      </div>
+      <div class="note-row"><img src="img/a-leo.webp" width="200" height="200" loading="lazy" alt=""><div><b>Leo got to the studio</b><span>2 min ago · Battery 76%</span></div></div>
+      <div class="txt"><h3>Places you both know</h3><p>Save home, work and the gym, and get a quiet heads-up when they arrive or leave.</p></div>
+    </article>
+    <article class="card both">
+      <div class="duo">
+        <img class="mapc" src="img/c-bothhome.webp" width="600" height="360" loading="lazy" alt="Two photos side by side on the map, labelled At home and Me.">
+        <img class="tg" src="img/c-together.webp" width="730" height="114" loading="lazy" alt="Leo: Together. At home, with you.">
+      </div>
+      <div class="txt"><h3>Together</h3><p>When your two dots land in the same spot, the map says so.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- walk me home -->
+<section class="sec tight" id="walk"><div class="wrap"><div class="night">
+  <div class="world dark" aria-hidden="true"><div class="plane" id="np"></div></div>
+  <div class="world dark over" aria-hidden="true"><div class="plane">
+    <svg viewBox="0 0 2400 2400" fill="none">
+      <path d="M763 1224 L1075 1224 L1075 1186 L1508 1186 L1508 1149" stroke="#FF8A3D" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+      <path d="M763 1224 L1075 1224 L1075 1186 L1508 1186 L1508 1149" stroke="#FFC98A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle r="30" fill="#FF8A3D" opacity=".5"><animateMotion dur="11s" repeatCount="indefinite" path="M763 1224 L1075 1224 L1075 1186 L1508 1186 L1508 1149"/></circle>
+      <circle r="15" fill="#FFF3E6"><animateMotion dur="11s" repeatCount="indefinite" path="M763 1224 L1075 1224 L1075 1186 L1508 1186 L1508 1149"/></circle>
+    </svg>
+    <i class="ground glow" style="left:1508px;top:1149px;--s:300px;--c:#FFA42E"></i><i class="ground ring" style="left:1508px;top:1149px;--s:260px;--c:#FFA42E"></i>
+    <span class="stand" style="left:1508px;top:1149px;--s:150px"><img src="img/i-home.webp" width="300" height="283" alt=""></span>
+  </div></div>
+  <div class="night-grid">
+    <div class="stage"><div class="rig" style="left:50%">
+      <figure class="phone cut" style="--pw:372px"><img src="img/p-walk.webp" width="788" height="1404" loading="lazy" alt="The map at dusk. Leo's photo moves along a route with the label On the way. A card reads Leo is heading home, Walk me home, 13 min to go, with a Join Leo button."></figure>
+      <img class="fl n-chat" src="img/c-chatwalk.webp" width="712" height="240" loading="lazy" alt="Two chat messages. Then I'll walk you home tonight? Sounds good, I'll ping you when I get there.">
+      <img class="fl b3 n-lock" src="img/c-locktop.webp" width="568" height="444" loading="lazy" alt="Lock Screen at 6:42 with a Sweetdot widget reading 0.6 mi, 3 min ago.">
+      <img class="fl soft b2 n-shoe" src="img/i-shoe.webp" width="300" height="158" loading="lazy" alt="">
+    </div></div>
+    <div class="night-copy">
+      <p class="eyebrow">Walk me home</p>
+      <h2 class="h2">Late walk home? Take them with you.</h2>
+      <p class="lede">Start a walk and your person watches your dot move toward home, with the minutes left to go. They can text you on the way. When you're through the door, you both know.</p>
+      <ol class="steps">
+        <li><b>You start Walk me home</b>One tap before you set off.</li>
+        <li><b>They follow your dot</b>Live on their map, with the time left.</li>
+        <li><b>You get home</b>The walk ends and they see you made it.</li>
+      </ol>
+      <p class="fine">Walk me home is part of a Sweetdot membership.</p>
+    </div>
+  </div>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
+</div></div></section>
+
+<!-- together -->
+<section class="sec" id="together"><div class="wrap">
+  <div class="sec-head head-row">
+    <div>
+      <p class="eyebrow">All day</p>
+      <h2 class="h2">The small stuff is the whole point.</h2>
+    </div>
+    <div class="arrows" id="arrows"><button type="button" id="prev" aria-label="Previous card"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 3.5L5.5 9l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="Next card"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 3.5L12.5 9 7 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="What else is in Sweetdot">
+    <article class="pcard c1">
+      <div class="txt"><h3>Chat, on the map</h3><p>Messages and voice notes, with where they are right at the top.</p></div>
+      <div class="peek"><figure class="phone"><img src="img/p-chat.webp" width="788" height="1704" loading="lazy" alt="A chat with Leo: Then I'll walk you home tonight? Sounds good, I'll ping you when I get there. A voice note and a shared place follow."></figure></div>
+    </article>
+    <article class="pcard c2">
+      <div class="txt"><h3>527 days and counting</h3><p>Your anniversary, their birthday, and a countdown to whatever comes next.</p></div>
+      <div class="fragstack">
+        <div class="deco"><img src="img/i-cake.webp" width="300" height="282" loading="lazy" alt=""><img src="img/i-gift.webp" width="271" height="300" loading="lazy" alt=""><img src="img/i-star.webp" width="300" height="281" loading="lazy" alt=""></div>
+        <img class="f527" src="img/c-527.webp" width="708" height="434" loading="lazy" alt="Together 527 days: 1 year, 5 months, 9 days. Next up, Leo's birthday in 18 days.">
+      </div>
+    </article>
+    <article class="pcard c3">
+      <div class="txt"><h3>On your Home Screen</h3><p>A note from them, the distance between you, and a sticker when they miss you.</p></div>
+      <div class="peek"><figure class="phone"><img src="img/p-desk.webp" width="788" height="1704" loading="lazy" alt="An iPhone Home Screen with three Sweetdot widgets: a note from Leo, a heart sticker, and the distance 0.5 mi."></figure></div>
+    </article>
+    <article class="pcard c4">
+      <div class="txt"><h3>And your Lock Screen</h3><p>How far apart you are, and what they just sent.</p></div>
+      <div class="fragstack">
+        <div class="deco"><img src="img/s-miss.webp" width="260" height="182" loading="lazy" alt=""><img src="img/s-kiss.webp" width="260" height="210" loading="lazy" alt=""><img src="img/s-hug.webp" width="260" height="168" loading="lazy" alt=""></div>
+        <img src="img/c-locktop.webp" width="568" height="444" loading="lazy" alt="Lock Screen at 6:42 with a Sweetdot widget reading 0.6 mi, 3 min ago." style="width:74%">
+        <img src="img/c-notif.webp" width="742" height="138" loading="lazy" alt="Notification: Leo sent you 26 stickers.">
+      </div>
+    </article>
+  </div>
+
+  <div class="fuzz">
+    <div>
+      <h3>24 fuzzy stickers, for when “miss you” needs a face.</h3>
+      <p>Send one. Send twenty-six. They land on your person's Lock Screen and Home Screen, fuzz and all.</p>
+      <img class="frag" src="img/c-notif.webp" width="742" height="138" loading="lazy" alt="Notification: Leo sent you 26 stickers.">
+    </div>
+    <div class="wall" id="wall" aria-label="A few of the stickers. Tap one.">
+      <button type="button" style="--t:-8deg" aria-label="Miss you sticker"><img src="img/s-miss.webp" width="260" height="182" loading="lazy" alt=""></button>
+      <button type="button" style="--t:6deg" aria-label="Hug sticker"><img src="img/s-hug.webp" width="260" height="168" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-5deg" aria-label="Kiss sticker"><img src="img/s-kiss.webp" width="260" height="210" loading="lazy" alt=""></button>
+      <button type="button" style="--t:9deg" aria-label="Holding hands sticker"><img src="img/s-hand.webp" width="260" height="138" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-7deg" aria-label="Cuddle sticker"><img src="img/s-cuddle.webp" width="260" height="215" loading="lazy" alt=""></button>
+      <button type="button" style="--t:7deg" aria-label="Heart sticker"><img src="img/s-heart.webp" width="198" height="260" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-9deg" aria-label="Cheeky sticker"><img src="img/s-face.webp" width="260" height="223" loading="lazy" alt=""></button>
+      <button type="button" style="--t:5deg" aria-label="Poke sticker"><img src="img/s-poke.webp" width="260" height="153" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-6deg" aria-label="Boo sticker"><img src="img/s-boo.webp" width="260" height="206" loading="lazy" alt=""></button>
+      <button type="button" style="--t:8deg" aria-label="Pleading sticker"><img src="img/s-plead.webp" width="260" height="223" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-8deg" aria-label="Bonk sticker"><img src="img/s-bonk.webp" width="260" height="213" loading="lazy" alt=""></button>
+      <button type="button" style="--t:6deg" aria-label="Crying sticker"><img src="img/s-cry.webp" width="260" height="179" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-5deg" aria-label="Hmph sticker"><img src="img/s-hmph.webp" width="260" height="191" loading="lazy" alt=""></button>
+      <button type="button" style="--t:7deg" aria-label="Sleepy sticker"><img src="img/s-flat.webp" width="260" height="189" loading="lazy" alt=""></button>
+      <button type="button" style="--t:-7deg" aria-label="Heart sticker"><img src="img/i-heart.webp" width="300" height="228" loading="lazy" alt=""></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- emergency -->
+<section class="sec tight" id="sos"><div class="wrap"><div class="alarm"><div class="alarm-grid">
+  <div class="alarm-phone"><figure class="phone"><img src="img/p-sos.webp" width="788" height="1704" loading="lazy" alt="A red emergency screen: Leo is in danger. Sent 9:41 AM, location keeps updating. 0.5 mi from you. Buttons: Get directions to Leo, See the map first."></figure></div>
+  <div class="alarm-copy">
+    <p class="eyebrow">Emergency</p>
+    <h2 class="h2">If it's ever serious, one tap.</h2>
+    <p class="lede">Press I'm in danger and your person's phone turns red with where you are and how far away that is. Your location keeps updating while the alert is on.</p>
+    <ul class="points">
+      <li>It keeps working even if your membership has ended.</li>
+      <li>No signal? It sends when you're back online, with the place where you pressed.</li>
+      <li>Sweetdot alerts your person. It does not contact emergency services, so call them too:</li>
+    </ul>
+    <ul class="nums" aria-label="Emergency numbers">
+      <li><b>911</b>United States, Canada</li>
+      <li><b>000</b>Australia</li>
+      <li><b>111</b>New Zealand</li>
+      <li><b>999 · 995</b>Singapore</li>
+    </ul>
+  </div>
+</div></div></div></section>
+
+<!-- privacy -->
+<section class="sec" id="privacy"><div class="wrap"><div class="priv">
+  <div class="priv-copy">
+    <p class="eyebrow">Privacy</p>
+    <h2 class="h2">Close. Not watched.</h2>
+    <p class="lede">Sharing your location with a partner should feel like holding hands, and never like being followed. So every part of it has its own switch, and each of you decides what the other sees.</p>
+    <ul class="promises">
+      <li><img src="img/i-lock.webp" width="257" height="300" loading="lazy" alt=""><div><h3>Two people, nobody else</h3><p>No groups, no followers, no public profile.</p></div></li>
+      <li><img src="img/i-check.webp" width="300" height="292" loading="lazy" alt=""><div><h3>A switch for every item</h3><p>Live location, Trail (last 30 days), Exact address, Arrival &amp; departure alerts. Turn off any one, or pause everything.</p></div></li>
+      <li><img src="img/i-door.webp" width="191" height="300" loading="lazy" alt=""><div><h3>Leave with what's yours</h3><p>Export your own data or delete your account, right in the app.</p></div></li>
+      <li><img src="img/i-heart.webp" width="300" height="228" loading="lazy" alt=""><div><h3>Adults only</h3><p>Sweetdot is for two adults in a relationship, aged 18 and over.</p></div></li>
+    </ul>
+  </div>
+  <div class="priv-vis">
+    <figure class="phone"><img src="img/p-privacy.webp" width="788" height="1704" loading="lazy" alt="The Location sharing screen. A preview shows what Leo sees of you right now. Below, Live location, Trail, Exact address and Arrival and departure alerts each have their own On and Turn off control."></figure>
+    <img class="k1 fl soft" src="img/i-lock.webp" width="257" height="300" loading="lazy" alt="">
+    <img class="k2 fl soft b2" src="img/s-cuddle.webp" width="260" height="215" loading="lazy" alt="">
+  </div>
+</div></div></section>
+
+<!-- faq -->
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><div class="faq">
+  <div class="faq-head">
+    <p class="eyebrow">Questions</p>
+    <h2 class="h2">Fair things to ask.</h2>
+    <p class="lede">Something we didn't cover? Write to us.</p>
+    <p class="mail"><span><a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a></span><button type="button" class="copy" data-copy="hello@sweetdot.app">Copy</button></p>
+  </div>
+  <div class="qa">
+    <details open><summary>Who can see where I am?</summary><p>One person: the partner you paired with. Sweetdot has no groups, no friend lists and no public profiles.</p></details>
+    <details><summary>Can I turn sharing off?</summary><p>Yes. Live location, Trail (last 30 days), Exact address and Arrival &amp; departure alerts each have their own switch, and the main Location sharing switch pauses everything at once.</p></details>
+    <details><summary>What happens when I press I'm in danger?</summary><p>Your partner gets an emergency alert with your location and your distance from them. Your location keeps updating while the alert is on. Sweetdot does not contact emergency services, so call your local emergency number as well.</p></details>
+    <details><summary>Do I need a membership for emergency help?</summary><p>No. Emergency help keeps working even if your membership has ended.</p></details>
+    <details><summary>How much will it cost?</summary><p>Sweetdot is a membership, billed through the App Store. Prices will be listed there at launch.</p></details>
+    <details><summary>Which phones does it work on?</summary><p>iPhone, at launch.</p></details>
+    <details><summary>Where will it be available?</summary><p>The United States, Canada, Australia, New Zealand and Singapore to start.</p></details>
+    <details><summary>Is it for families or groups of friends?</summary><p>No. Sweetdot is built for two adults in a relationship, and you need to be 18 or older to use it.</p></details>
+    <details><summary>Who makes Sweetdot?</summary><p>Shanghai Pellucid Information Technology Co., Ltd. You can reach us at <a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a>.</p></details>
+  </div>
+</div></div></section>
+
+<!-- finale -->
+<section class="sec tight" id="get"><div class="wrap"><div class="finale">
+  <img class="deco d1" src="img/s-hug.webp" width="260" height="168" loading="lazy" alt=""><img class="deco d2" src="img/s-heart.webp" width="198" height="260" loading="lazy" alt="">
+  <img class="deco d3" src="img/i-home.webp" width="300" height="283" loading="lazy" alt=""><img class="deco d4" src="img/s-kiss.webp" width="260" height="210" loading="lazy" alt="">
+  <img class="mark" src="img/logo.webp" width="541" height="360" loading="lazy" alt="The Sweetdot mark: two glossy dots, one coral and one orange, leaning on each other.">
+  <h2>Two dots.<br>One map.</h2>
+  <p>Coming soon to iPhone in the United States, Canada, Australia, New Zealand and Singapore.</p>
+  <p class="mail"><span><a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a></span><button type="button" class="copy" data-copy="hello@sweetdot.app">Copy</button></p>
+</div></div></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Sweetdot, back to top"><img src="img/logo.webp" width="541" height="360" loading="lazy" alt=""><span>Sweetdot</span></a>
+        <p style="margin-top:16px;max-width:34ch">A private map for two. Coming soon to iPhone.</p>
+      </div>
+      <div><h3>Inside</h3><ul><li><a href="#map">The map</a></li><li><a href="#walk">Walk me home</a></li><li><a href="#together">Chat, dates and stickers</a></li><li><a href="#sos">Emergency</a></li></ul></div>
+      <div><h3>Good to know</h3><ul><li><a href="#privacy">Privacy</a></li><li><a href="#faq">Questions</a></li><li>Privacy Policy<span class="soon">Soon</span></li><li>Terms of Use<span class="soon">Soon</span></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a></li><li>Shanghai Pellucid Information Technology Co., Ltd.</li><li>Room 211, No. 1-2, Lane 1398, Shenchang Road, Minhang District, Shanghai, China</li></ul></div>
+    </div>
+    <p class="site-note">About this website: This site does not use cookies, analytics or tracking, and has no forms. It is hosted on GitHub Pages; GitHub may log visitors' IP addresses for security, under GitHub's own privacy statement. If you email us, we use your message only to reply to you.</p>
+    <p class="site-note">The maps on this page use map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+    <div class="foot-base"><span>© 2026 Shanghai Pellucid Information Technology Co., Ltd.</span><span>Sweetdot is not an emergency service.</span></div>
+  </div>
+  <span class="wordmark" aria-hidden="true">Sweetdot</span>
+</footer>
+
+<script>
+(function(){
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tr = document.querySelector('.tick-track');
+  if (tr && !rm) { tr.innerHTML += tr.innerHTML; tr.classList.add('go'); }
+  if (rm) document.querySelectorAll('svg').forEach(function(s){ if (s.pauseAnimations) s.pauseAnimations(); });
+
+  var reel = document.getElementById('reel'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  function step(dir){ var c = reel.querySelector('.pcard'); if (!c) return; reel.scrollBy({ left: dir * (c.getBoundingClientRect().width + 16), behavior: rm ? 'auto' : 'smooth' }); }
+  if (reel && prev && next) {
+    prev.addEventListener('click', function(){ step(-1); });
+    next.addEventListener('click', function(){ step(1); });
+    reel.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+  }
+
+  var wall = document.getElementById('wall');
+  if (wall) wall.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  });
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy'), span = btn.parentNode.querySelector('span');
+      function done(ok){ btn.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1800); }
+      function pick(){ try { var r = document.createRange(); r.selectNodeContents(span); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (err) {} done(false); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, pick); else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
