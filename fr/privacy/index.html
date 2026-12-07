@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité | Sweetdot</title>
+<meta name="description" content="Comment Sweetdot traite vos renseignements personnels : ce que nous recueillons, pourquoi, à qui ils sont communiqués, combien de temps nous les conservons et vos choix.">
+<link rel="canonical" href="https://sweetdot.app/fr/privacy/">
+<link rel="alternate" hreflang="en" href="https://sweetdot.app/privacy/">
+<link rel="alternate" hreflang="fr-CA" href="https://sweetdot.app/fr/privacy/">
+<meta name="theme-color" content="#FFF6EC">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sweetdot">
+<meta property="og:title" content="Politique de confidentialité | Sweetdot">
+<meta property="og:description" content="Comment Sweetdot traite vos renseignements personnels : ce que nous recueillons, pourquoi, à qui ils sont communiqués, combien de temps nous les conservons et vos choix.">
+<meta property="og:url" content="https://sweetdot.app/fr/privacy/">
+<meta property="og:image" content="https://sweetdot.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Gabarito";font-style:normal;font-weight:500 900;font-display:swap;src:url(/fonts/gabarito-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
+:root{
+  --cream:#FFF6EC; --paper:#FFFDF9; --ink:#2A1420; --ink2:#6F5660; --ink3:#9A858E; --line:rgba(42,20,32,.12);
+  --orange:#E8591A; --peach:#FFE2CB; --night:#1A1130; --on-dark:#FFF3E6; --on-dark2:rgba(255,243,230,.72);
+  --display:"Gabarito","Avenir Next","Trebuchet MS",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--orange);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.top{padding-block:22px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 24px/1 var(--display);letter-spacing:-.02em}
+.brand img{width:46px;height:auto}
+.home{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:10px 16px;border-radius:999px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tabs a{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink2);padding:8px 14px;border-radius:999px;background:rgba(255,253,249,.6);border:1px solid var(--line)}
+.tabs a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+header.doc{padding-block:28px 8px}
+h1{margin:0;font:900 clamp(40px,8vw,68px)/.98 var(--display);letter-spacing:-.03em}
+.meta{margin:14px 0 0;color:var(--ink3);font-size:15px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:clamp(22px,3vw,34px);padding:clamp(22px,5vw,52px);margin-block:24px 40px;box-shadow:0 30px 60px -40px rgba(70,25,15,.35)}
+article>*:first-child{margin-top:0}
+article h2{font:800 clamp(24px,4vw,30px)/1.15 var(--display);letter-spacing:-.015em;margin:2.2em 0 .6em;padding-top:1.2em;border-top:1px solid var(--line)}
+article h2:first-of-type{border-top:0;padding-top:0}
+article h3{font:800 20px/1.25 var(--display);margin:1.8em 0 .4em}
+article p,article li{color:#3a2530;overflow-wrap:anywhere}
+article ul,article ol{padding-left:1.25em}
+article li{margin:.35em 0}
+article strong{color:var(--ink)}
+article table{display:block;overflow-x:auto;border-collapse:collapse;margin:1.2em 0;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article th{background:var(--peach)}
+article blockquote{margin:1.2em 0;padding:12px 18px;border-left:4px solid var(--orange);background:var(--cream);border-radius:0 14px 14px 0}
+footer{background:var(--night);color:var(--on-dark2);padding-block:36px 44px;font-size:14px;line-height:1.6}
+footer strong{color:var(--on-dark)}
+footer a{color:var(--on-dark)}
+footer p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/logo.webp" width="541" height="360" alt=""><span>Sweetdot</span></a>
+  <a class="home" href="/">Retour au site</a>
+</div></div>
+<main class="wrap">
+  <header class="doc">
+    <h1>Politique de confidentialité</h1>
+    <p class="meta">Dernière mise à jour : 8 décembre 2026. Entre en vigueur au lancement de l'application Sweetdot.</p>
+    <nav class="tabs" aria-label="Documents juridiques"><a href="/fr/privacy/" aria-current="page">Politique de confidentialité</a><a href="/fr/terms/">Conditions d'utilisation</a><a href="/fr/membership/">Conditions d'adhésion</a><a href="/privacy/" hreflang="en" lang="en">English</a></nav>
+  </header>
+  <article>
+<p>Sweetdot (l'« Application ») est une application destinée aux couples adultes, fournie par Shanghai Pellucid Information Technology Co., Ltd. Elle vous permet, à vous et à votre partenaire, de partager votre position entre vous, de clavarder, de planifier des sorties et d'utiliser un assistant IA, toujours avec votre accord à vous deux sur ce qui est partagé. La présente politique explique quels renseignements personnels nous recueillons, pourquoi, qui peut les voir, combien de temps nous les conservons et comment vous en gardez le contrôle.</p>
+<h2 id="en-bref">En bref</h2>
+<ul>
+<li>Votre position n'est partagée qu'avec une seule personne : votre partenaire de jumelage. Seuls les éléments activés par vous deux sont partagés.</li>
+<li>Vous pouvez suspendre tout le partage de position en tout temps dans le panneau latéral, sous « Location sharing » (Partage de position). La suspension prend effet immédiatement et ne nécessite pas l'accord de votre partenaire. Pendant la suspension, votre partenaire voit seulement que vous avez suspendu le partage, pas où vous êtes.</li>
+<li>Dès que vous annulez le jumelage, votre partenaire perd l'accès à tous vos renseignements de position.</li>
+<li>Vos conversations avec l'assistant IA et son Carnet (« Notebook ») restent sur votre téléphone. Seules les entrées que vous choisissez de partager avec votre partenaire sont stockées sur nos serveurs.</li>
+<li>Nous ne vendons pas vos renseignements personnels, nous ne les communiquons pas à des fins de publicité ciblée et nous n'affichons aucune publicité.</li>
+<li>Sweetdot s'adresse uniquement aux personnes de 18 ans et plus.</li>
+</ul>
+<p><strong>Qui nous sommes.</strong> Sweetdot est un service exploité par Shanghai Pellucid Information Technology Co., Ltd. (« nous »), Room 211, No. 1-2, Lane 1398, Shenchang Road, Minhang District, Shanghai 201107, China. Pour toute question sur la vie privée : <a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a> (notre responsable de la protection des renseignements personnels; voir la section 12 pour les personnes-ressources par région).</p>
+<p><strong>Portée.</strong> La présente politique vise l'application Sweetdot pour iPhone vendue dans l'App Store aux États-Unis, au Canada, en Australie, en Nouvelle-Zélande et à Singapour, ainsi que les services qui la soutiennent. Les services d'Apple (Connexion avec Apple, paiements de l'App Store, Plans d'Apple, notifications poussées) sont régis par la politique de confidentialité d'Apple.</p>
+<h2 id="1-ce-que-nous-recueillons-et-pourquoi">1. Ce que nous recueillons et pourquoi</h2>
+<p>Nous ne recueillons que ce dont une fonction a besoin, et seulement lorsque vous utilisez cette fonction. Les éléments marqués <strong>sensible</strong> ne sont traités qu'après que vous les avez activés vous-même (section 2).</p>
+<p><strong>Compte et connexion.</strong> Votre identifiant de compte Apple (si vous utilisez Connexion avec Apple) ou votre adresse courriel (si vous vous connectez au moyen d'un code envoyé par courriel); votre surnom et votre photo de profil; les renseignements sur la connexion et sur la session de l'appareil. Nous nous en servons pour créer et protéger votre compte, et pour qu'un compte ne soit connecté que sur un seul téléphone à la fois. Si vous utilisez la fonction « Masquer mon adresse courriel » d'Apple, nous ne recevons que l'adresse de relais. Qui les voit : vous; votre partenaire ne voit que votre surnom et votre photo. Personne ne voit votre adresse courriel.</p>
+<p><strong>Date de naissance.</strong> À l'inscription, nous vous demandons votre date de naissance uniquement pour confirmer que vous avez 18 ans ou plus. Nous ne la conservons pas. Si vous avez moins de 18 ans, vous ne pouvez pas vous inscrire, et votre téléphone retient pendant 24 heures que la vérification a échoué, sans conserver la date.</p>
+<p><strong>Pays.</strong> Le pays de votre compte (US, CA, AU, NZ ou SG) est tiré de votre région de l'App Store à votre première inscription. Nous nous en servons pour afficher les bonnes lignes de crise et d'aide ainsi que les bons prix. Par ailleurs, votre téléphone se sert de sa dernière position connue, qu'il recherche lui-même dans Plans d'Apple, pour afficher le numéro d'urgence du pays où vous vous trouvez. Cette recherche reste sur votre téléphone.</p>
+<p><strong>Jumelage.</strong> Votre jumelage, vos invitations et un registre de chacun de vos choix de partage (la version que vous avez acceptée et le moment). Ces renseignements servent à établir la relation à deux et à prouver ce que vous avez choisi. Qui les voit : vous et votre partenaire.</p>
+<p><strong>Partage de position (sensible).</strong> La position en direct (coordonnées géographiques, précision, heure, vitesse), le niveau de la batterie et l'état de charge; et, si vous les activez, votre parcours des 30 derniers jours, votre adresse exacte, ainsi que vos arrivées à vos lieux enregistrés et vos départs de ces lieux. Ces renseignements servent à montrer à votre partenaire, sur la carte, ce que vous avez accepté de partager. Qui les voit : vous, et votre partenaire seulement tant que cet élément est activé par vous deux, que le partage n'est pas suspendu et que l'Adhésion est active. Pour les arrivées et les départs, votre partenaire voit seulement le nom du lieu, pas les coordonnées géographiques ni l'adresse. Votre téléphone conserve la dernière position de votre partenaire dans son espace de stockage chiffré afin que la carte ne soit pas vide à l'ouverture de l'application; elle est effacée lorsque vous ou votre partenaire suspendez le partage, lorsque vous annulez le jumelage, lorsque vous vous déconnectez ou lorsque l'Adhésion prend fin.</p>
+<p><strong>Position unique au jumelage (sensible).</strong> Avant le début de l'Adhésion, si vous y consentez à l'écran de jumelage, nous communiquons une seule de vos positions à votre partenaire au moment du jumelage, avec l'indication de son ancienneté et sans jamais la mettre à jour. Elle est supprimée au début de l'Adhésion, à l'annulation du jumelage ou après 30 jours.</p>
+<p><strong>Raccompagnement, « Walk me home » (sensible).</strong> Le point de départ, la destination, l'itinéraire en direct et l'heure d'arrivée prévue, pour ce trajet seulement. Vous donnez votre accord chaque fois que vous le lancez, séparément du partage de position. Qui les voit : vous et votre partenaire pendant le trajet. L'itinéraire n'est pas conservé après votre arrivée ou après que vous y avez mis fin.</p>
+<p><strong>Déplacements, « On the go » (sensible).</strong> La destination, votre mode de déplacement, l'itinéraire, l'heure d'arrivée prévue et votre lieu d'arrivée, pour un déplacement que vous lancez. Qui les voit : vous et votre partenaire.</p>
+<p><strong>Signe de vie, « Check-in » (sensible).</strong> L'heure et le nom du lieu enregistré où vous vous trouvez. Un signe de vie n'indique que le nom du lieu, jamais d'adresse ni de coordonnées géographiques; si vous n'êtes pas à un lieu enregistré, il indique simplement que tout va bien. Qui les voit : vous et votre partenaire.</p>
+<p><strong>Demande d'aide, « I'm in danger » (sensible).</strong> Votre position au moment où vous appuyez sur le bouton, l'heure et le fait que la demande a été remise ou non; puis, tant que la demande d'aide est active, votre position à mesure qu'elle est mise à jour, pendant un maximum de 60 minutes, sauf si vous la prolongez, jusqu'à ce que vous touchiez « I'm safe now » (Je suis en sécurité). Ces renseignements servent à alerter votre partenaire immédiatement, puis à l'informer de la suite. Cette fonction est offerte même si le partage de position est suspendu ou si vous n'avez pas l'Adhésion. Les appels aux services d'urgence passent par la fonction d'appel de votre téléphone; nous ne recevons jamais l'appel. Qui les voit : vous et votre partenaire, pendant les durées indiquées à la section 6.</p>
+<p><strong>Réveils, « Wake-ups ».</strong> Les promesses de réveil que vous et votre partenaire avez établies (qui réveille qui, l'heure et les jours), l'accord de chaque personne, les pauses, et le fait qu'un réveil a sonné et a été arrêté ou non. Ces renseignements servent à faire sonner l'alarme sur le téléphone de la personne à réveiller, seulement tant que cette personne a donné son accord. Qui les voit : vous et votre partenaire.</p>
+<p><strong>Clavardage.</strong> Le texte, les messages vocaux, les photos, les fichiers et le moment de leur envoi. Qui les voit : vous et votre partenaire. Supprimer un message le retire de votre côté seulement.</p>
+<p><strong>Sorties et calendrier.</strong> Les projets de sortie, les éléments de calendrier, les anniversaires de couple et les anniversaires de naissance que vous ajoutez. Qui les voit : vous et votre partenaire.</p>
+<p><strong>Souvenirs, « Memories ».</strong> Les photos que vous ajoutez à un souvenir. Votre téléphone réduit chaque photo et en retire les données de localisation avant le téléversement. Maximum de 9 photos par souvenir et de 1 000 au total pour vous deux. Vous ne pouvez supprimer que les photos que vous avez ajoutées. Qui les voit : vous deux seulement.</p>
+<p><strong>Alertes de déverrouillage du téléphone.</strong> Seulement si vous activez « When I unlock my phone » (Quand je déverrouille mon téléphone), nous indiquons à votre partenaire que votre téléphone a été déverrouillé et à quel moment. Vous pouvez désactiver cette option en tout temps. Les alertes peuvent arriver en retard ou ne pas arriver; l'absence d'alerte ne signifie donc pas que le téléphone n'a pas été déverrouillé. L'assistant IA n'utilise jamais cette information. Qui les voit : vous et votre partenaire.</p>
+<p><strong>L'assistant IA.</strong> Vos conversations avec l'assistant et les entrées du Carnet qu'il tient. Voir la section 3.</p>
+<p><strong>Notifications.</strong> Le jeton de notification poussée de votre appareil et vos réglages de notification. Ils servent à acheminer les messages, les mises à jour du raccompagnement et les alertes de sécurité au moyen du service de notifications poussées d'Apple. Les notifications ne contiennent qu'un type et quelques valeurs; c'est votre téléphone qui rédige le texte, de sorte que nos serveurs n'envoient jamais le texte d'un message dans une notification.</p>
+<p><strong>Paiements.</strong> Les relevés de transaction signés par Apple : produit, prix, devise et dates. Ils servent à démarrer, à renouveler et à restaurer l'Adhésion, et à envoyer les rappels de renouvellement. Apple traite le paiement; nous ne voyons jamais votre carte. Qui les voit : vous; votre partenaire voit seulement qui a démarré l'Adhésion.</p>
+<p><strong>Sécurité et exploitation.</strong> L'adresse IP, le modèle de l'appareil et la version du système, l'heure des requêtes et les codes d'erreur. Ils servent à assurer la sécurité du service et à corriger les problèmes. Nos journaux ne consignent ni vos messages, ni vos positions, ni les noms de lieux, ni votre adresse courriel, ni votre date de naissance. Qui les voit : un petit nombre de membres autorisés de notre personnel.</p>
+<p><strong>Commentaires.</strong> Ce que vous écrivez, ainsi que des captures d'écran ou des journaux de diagnostic seulement si vous choisissez de les joindre. Les renseignements personnels sont retirés des pièces jointes avant le téléversement, et celles-ci ne contiennent jamais de conversations ni de positions. Qui les voit : les membres autorisés du personnel qui traitent votre demande.</p>
+<p><strong>Ce que nous ne faisons pas.</strong> Nous ne lisons pas les autres applications de votre téléphone, ni vos contacts, ni vos messages texte. Nous n'enregistrons pas les appels. Nous ne recueillons pas de données sur le visage ni sur les empreintes digitales. Nous n'utilisons pas vos renseignements à des fins publicitaires, et nous ne les vendons ni ne les louons à personne. Nous ne recueillons pas de numéros de téléphone, et Sweetdot n'offre dans cette région ni fonction de contact d'urgence ni fonction de messages texte.</p>
+<p>Les fonctions qui ne sont pas offertes au lancement (comme le partage d'écran, les appels, le partage du nombre de pas, le suivi du cycle, le partage du nom du réseau Wi-Fi et le partage de l'utilisation des applications) ne recueillent rien. Si nous en ajoutons une, nous mettrons à jour la présente politique et vous demanderons d'abord votre consentement.</p>
+<h2 id="2-position-et-autres-renseignements-sensibles">2. Position et autres renseignements sensibles</h2>
+<p>Votre position précise et vos déplacements sont des renseignements sensibles. Nous ne les traitons qu'après que vous avez activé chaque élément, et nous conservons un registre de chaque choix (version et moment).</p>
+<p><strong>Les quatre éléments de position, tous désactivés par défaut :</strong></p>
+<ul>
+<li><strong>Position en direct, « Live location »</strong> : l'endroit où vous êtes maintenant, la distance, l'heure de la dernière mise à jour, la vitesse, le niveau de la batterie et l'état de charge.</li>
+<li><strong>Parcours des 30 derniers jours, « Trail, last 30 days »</strong> : les endroits que vous avez fréquentés au cours des 30 derniers jours.</li>
+<li><strong>Adresse exacte, « Exact address »</strong> : l'adresse municipale de l'endroit où vous êtes, sous forme de texte. Sans cet élément, votre partenaire voit quand même votre point sur la carte grâce à la position en direct, mais pas l'adresse.</li>
+<li><strong>Alertes d'arrivée et de départ, « Arrival &amp; departure alerts »</strong> : une notification lorsque vous arrivez à un lieu enregistré que vous avez configuré (comme « Maison » ou « Travail ») ou que vous le quittez.</li>
+</ul>
+<p>Vous pouvez activer les éléments un par un ou choisir « Select all » (Tout sélectionner), ce que nous consignons comme quatre choix distincts. Le partage est réciproque : un élément n'est actif que si chaque personne l'a activé de son côté, et vous ne pouvez voir un élément de votre partenaire que si vous partagez vous aussi cet élément.</p>
+<p><strong>Vos moyens de contrôle :</strong></p>
+<ul>
+<li><strong>Désactiver un élément</strong> : prend effet immédiatement, pour vous deux.</li>
+<li><strong>Suspendre</strong> : jusqu'à ce que vous repreniez le partage.</li>
+<li><strong>Interrupteur principal</strong> : « Location sharing » (Partage de position), dans le panneau latéral, arrête d'un coup tous les éléments de position et le partage de la batterie, sans l'accord de votre partenaire. Votre partenaire voit alors seulement que vous avez suspendu le partage et depuis quand, jamais votre dernière position.</li>
+<li><strong>Fin de l'Adhésion</strong> : aucune des deux personnes ne voit la position de l'autre.</li>
+<li><strong>Nouveau jumelage</strong> : si vous refaites un jumelage avec la même personne, tous les éléments sont désactivés au départ.</li>
+<li><strong>Raccompagnement</strong> : vous donnez votre accord chaque fois; il s'arrête à votre arrivée ou lorsque vous y mettez fin, et l'itinéraire n'est pas conservé.</li>
+</ul>
+<p><strong>La demande d'aide « I'm in danger »</strong> ne peut être lancée que par vous, jamais par votre partenaire ni en arrière-plan. Elle envoie votre position même si le partage est suspendu, parce que cela est nécessaire pour protéger votre vie et votre sécurité. Tant que la demande d'aide est active, votre téléphone continue d'envoyer votre position à votre partenaire pendant un maximum de 60 minutes, sauf si vous la prolongez. Lorsque vous touchez « I'm safe now », la position est effacée immédiatement; si la demande prend fin automatiquement, votre partenaire peut encore voir la dernière position pendant 2 heures. Le résultat de l'envoi (sans coordonnées géographiques) est conservé pendant 24 heures. Si elle n'a pas pu être envoyée parce que vous étiez hors ligne, l'application vous le dit et l'envoie dès que vous êtes de nouveau en ligne, avec votre position au moment où vous avez appuyé sur le bouton.</p>
+<p>Refuser l'un ou l'autre de ces éléments n'a aucune incidence sur le reste de Sweetdot.</p>
+<h2 id="3-lassistant-ia">3. L'assistant IA</h2>
+<p>L'assistant est une IA. Chaque réponse est générée par l'IA et indiquée comme telle. Ce n'est ni une personne, ni un médecin, ni un thérapeute.</p>
+<p><strong>Consentement distinct.</strong> Avant votre première utilisation, nous vous demandons un consentement distinct pour que ce que vous écrivez à l'assistant soit transmis à notre fournisseur de modèle d'IA, OpenAI, qui génère les réponses. L'assistant ne peut pas fonctionner sans cela; si vous refusez, l'assistant est donc désactivé et tout le reste fonctionne quand même. Vous pouvez désactiver l'assistant ou retirer votre consentement en tout temps dans les réglages.</p>
+<p><strong>Où c'est stocké.</strong> Vos conversations et le Carnet de l'assistant restent sur votre téléphone. Les conversations sont supprimées de votre téléphone après 30 jours, et vous pouvez les effacer en tout temps. Nos serveurs n'utilisent une conversation que pour produire la réponse en question et ne la conservent pas. L'exception est une entrée du Carnet que vous choisissez de partager avec votre partenaire (voir ci-dessous).</p>
+<p><strong>Ce qui est transmis au fournisseur du modèle.</strong> Le message que vous venez d'envoyer, les derniers échanges de la conversation et son résumé, les entrées du Carnet nécessaires à la réponse, les entrées que votre partenaire a choisi de vous dire directement, et votre surnom pour que l'assistant puisse s'adresser à vous. Avant l'envoi, nous remplaçons les coordonnées géographiques et les identifiants de compte ou d'appareil par « [hidden] ». Nous ne transmettons jamais le surnom ni l'identifiant de compte de votre partenaire, votre adresse courriel ou vos données de position. À la fin d'une conversation, l'application la transmet une fois de plus pour générer un titre court et un résumé, qui sont enregistrés sur votre téléphone. OpenAI traite ce contenu pour notre compte selon ses conditions destinées aux entreprises : elle ne s'en sert pas pour entraîner ses modèles, et elle peut le conserver jusqu'à 30 jours pour détecter les abus avant de le supprimer.</p>
+<p><strong>Questions de santé.</strong> Les questions portant sur une maladie, des symptômes, des médicaments, un traitement, les menstruations, la contraception, la grossesse ou les mesures corporelles sont bloquées sur notre serveur, ne sont pas transmises au fournisseur du modèle et ne sont pas enregistrées dans le Carnet. L'assistant suggère d'en parler à un médecin.</p>
+<p><strong>Soutien en cas de crise.</strong> Si vous écrivez quelque chose qui laisse croire que vous pourriez être en situation de crise, l'assistant affiche une fiche de soutien fixe indiquant la ligne de crise du pays de votre compte et le numéro d'urgence de l'endroit où vous vous trouvez. Il ne communique jamais avec qui que ce soit à votre place.</p>
+<p><strong>Le Carnet et à qui il sert.</strong> L'assistant note des choses que vous mentionnez, comme ce que vous aimez, ce que vous n'aimez pas, vos souhaits et vos anniversaires, et vous le dit chaque fois (« Saved to Notebook », c'est-à-dire Enregistré dans le Carnet); vous pouvez annuler immédiatement ou désactiver cette fonction. Les sentiments, vos opinions sur votre partenaire et la santé ne sont jamais enregistrés automatiquement. Pour chaque entrée, vous choisissez :</p>
+<ul>
+<li><strong>Juste pour moi, « Just for me »</strong> (par défaut) : sert uniquement à vous aider. Les entrées sur les sentiments et la santé sont toujours de ce type.</li>
+<li><strong>Aider votre partenaire à prendre soin de moi, « Help your partner take care of me »</strong> : l'assistant de votre partenaire ne reçoit que l'idée générale, afin de faire des suggestions à votre partenaire, jamais vos mots exacts.</li>
+<li><strong>Le dire directement à votre partenaire, « Tell your partner directly »</strong> : votre partenaire peut voir l'entrée, et son assistant peut s'en servir.</li>
+</ul>
+<p>Les entrées partagées sont stockées sous forme chiffrée sur nos serveurs pour que l'assistant de votre partenaire puisse s'en servir, et elles sont supprimées lorsque vous choisissez de nouveau « Just for me », cessez de les partager, annulez le jumelage ou supprimez votre compte. Vous pouvez voir chaque fois qu'une entrée a été utilisée du côté de votre partenaire et la retirer.</p>
+<p><strong>Ce que l'assistant ne fait pas.</strong> Il ne lit pas votre clavardage avec votre partenaire, ni la position, le parcours ou la batterie de qui que ce soit. Il ne juge ni votre partenaire ni votre relation et n'établit pas de profil de votre partenaire. Il n'envoie jamais rien en votre nom. Il ne pose aucun diagnostic.</p>
+<p><strong>Relevés de sécurité.</strong> Si un contenu enfreint nos règles, nous consignons seulement le type de problème, le moment et votre compte, afin que des infractions répétées puissent entraîner la suspension de l'assistant. Nous conservons ces relevés pendant 6 mois. Nous ne conservons pas le message lui-même. Si l'assistant vous montre une fiche de crise, nous consignons seulement le fait qu'elle a été affichée et à quel moment, pas votre message.</p>
+<p><strong>Rappels.</strong> Après 1 heure de conversation continue, puis à chaque heure supplémentaire, l'application suggère une pause. Si vous avez conversé 3 heures ou plus par jour pendant 3 des 7 derniers jours, ou tard le soir pendant 3 nuits, elle vous rappelle que les réponses viennent d'une IA et vous invite à parler aussi avec votre partenaire et vos amis. Ces calculs se font uniquement sur votre téléphone.</p>
+<h2 id="4-fournisseurs-de-services-et-communication">4. Fournisseurs de services et communication</h2>
+<p>Nous faisons appel à ces fournisseurs uniquement pour la fonction indiquée et ne leur donnons que ce dont cette fonction a besoin. Ils agissent selon nos instructions et doivent préserver la confidentialité et la sécurité des renseignements.</p>
+<ul>
+<li><strong>Apple</strong> (iPhone) : Connexion avec Apple, notifications poussées, Plans d'Apple (affichage de la carte, noms de lieux, itinéraires et heures d'arrivée), paiements de l'App Store.</li>
+<li><strong>OpenAI</strong> (serveur, États-Unis) : génère les réponses que vous donne l'assistant IA (section 3).</li>
+<li><strong>OpenAI</strong> (serveur, États-Unis) : vérifie aussi, au moyen de son service de modération, si le message que vous envoyez à l'assistant et la réponse de celui-ci contiennent du contenu qui enfreint nos règles.</li>
+<li><strong>Amazon Simple Email Service, Amazon Web Services, Inc.</strong> (serveur, États-Unis) : envoie votre code de connexion à votre adresse courriel.</li>
+<li><strong>Amazon Web Services, Inc.</strong> (serveur, États-Unis) : héberge et fait fonctionner notre service.</li>
+</ul>
+<p>Nous ne vendons ni ne louons vos renseignements personnels, et nous ne les communiquons pas à des fins de publicité comportementale intercontextuelle. Nous ne les communiquons que :</p>
+<ol type="1">
+<li>à votre partenaire, selon vos choix;</li>
+<li>aux fournisseurs ci-dessus, aux fins indiquées ci-dessus;</li>
+<li>lorsque la loi l'exige ou pour répondre à une demande légale valide, ou pour protéger la vie ou la sécurité d'une personne en cas d'urgence;</li>
+<li>dans le cadre d'une fusion, d'une acquisition ou de la vente de l'entreprise, auquel cas l'acquéreur doit continuer de respecter la présente politique et vous aviser avant d'utiliser les renseignements autrement.</li>
+</ol>
+<h2 id="5-où-vos-renseignements-sont-stockés">5. Où vos renseignements sont stockés</h2>
+<p>Nos serveurs pour cette région se trouvent aux États-Unis et sont distincts de notre service en Chine continentale; aucune donnée de cette application n'est stockée en Chine continentale. Notre fournisseur de modèle d'IA, OpenAI, traite aussi les renseignements aux États-Unis; Amazon Web Services, qui héberge nos serveurs et envoie les courriels de connexion, le fait également aux États-Unis. Peu importe où ils sont traités, nous exigeons le même niveau de protection que celui que prévoient la présente politique et la loi de votre pays. Si vous êtes en Australie, en Nouvelle-Zélande, à Singapour ou au Canada, cela signifie que vos renseignements sont communiqués à des destinataires situés aux États-Unis; nous prenons des mesures raisonnables pour qu'ils les protègent selon une norme comparable à celle de votre loi locale.</p>
+<h2 id="6-durée-de-conservation">6. Durée de conservation</h2>
+<p>Nous ne conservons les renseignements qu'aussi longtemps que nous en avons besoin, puis nous les supprimons ou les anonymisons.</p>
+<ul>
+<li><strong>Position en direct</strong> : seulement la position la plus récente. Elle est marquée comme périmée après 1 heure sans mise à jour.</li>
+<li><strong>Votre parcours</strong> : 30 jours; vous pouvez le supprimer en tout temps.</li>
+<li><strong>Arrivées et départs</strong> : 7 jours.</li>
+<li><strong>Itinéraire de raccompagnement</strong> : supprimé à votre arrivée ou lorsque vous y mettez fin.</li>
+<li><strong>Position unique au jumelage</strong> : jusqu'au début de l'Adhésion, jusqu'à l'annulation du jumelage ou pendant 30 jours.</li>
+<li><strong>Alertes de déverrouillage du téléphone</strong> : conservées seulement jusqu'à leur remise, au plus 24 heures.</li>
+<li><strong>Déplacements « On the go »</strong> : 1 jour après la fin du déplacement; un déplacement dure au plus 72 heures.</li>
+<li><strong>Signes de vie</strong> : 30 jours.</li>
+<li><strong>Promesses de réveil</strong> : jusqu'à ce que vous ou votre partenaire y mettiez fin, que vous annuliez le jumelage ou qu'un compte soit supprimé.</li>
+<li><strong>Position de la demande d'aide</strong> : envoyée à votre partenaire tant que la demande d'aide est active (au plus 60 minutes, sauf si vous la prolongez). Lorsque vous touchez « I'm safe now », la position est effacée immédiatement. Si la demande prend fin automatiquement, votre partenaire peut encore voir la dernière position pendant 2 heures. Le résultat de l'envoi, sans coordonnées géographiques, est conservé pendant 24 heures.</li>
+<li><strong>Messages de clavardage et pièces jointes</strong> : 90 jours, ou les 20 000 messages les plus récents entre vous deux, selon la première de ces limites à être atteinte; un message au sujet d'un projet de sortie est conservé jusqu'à 7 jours après le début de la sortie, si cette date est plus tardive. Les photos ou les fichiers que vous téléversez sans les envoyer sont supprimés après 24 heures.</li>
+<li><strong>Souvenirs (photos)</strong> : jusqu'à ce que vous les supprimiez; 30 jours après l'annulation du jumelage; supprimés lorsque vous supprimez votre compte.</li>
+<li><strong>Conversations avec l'assistant IA</strong> : sur votre téléphone seulement, 30 jours.</li>
+<li><strong>Carnet</strong> : sur votre téléphone jusqu'à ce que vous le supprimiez; les entrées partagées restent sur nos serveurs jusqu'à ce que vous cessiez de les partager, annuliez le jumelage ou supprimiez votre compte.</li>
+<li><strong>Suggestions faites à votre partenaire à partir de vos entrées partagées</strong> : 7 jours.</li>
+<li><strong>Relevés d'infractions à nos règles</strong> : 6 mois.</li>
+<li><strong>Décomptes d'utilisation de l'IA</strong> (nombre d'utilisations et coût, aucun contenu) : 13 mois; dissociés de vous lorsque vous supprimez votre compte.</li>
+<li><strong>Pièces jointes aux commentaires</strong> : 30 jours après le règlement de votre demande, au plus 180 jours.</li>
+<li><strong>Fichiers d'exportation</strong> : jusqu'à 7 jours après leur création.</li>
+<li><strong>Relevés de paiement</strong> : aussi longtemps que l'exigent les lois fiscales et comptables (seulement le relevé d'achat, jamais vos messages ni votre position; pour les documents comptables, cela peut aller jusqu'à 30 ans).</li>
+<li><strong>Journaux de sécurité et d'exploitation</strong> : au plus 180 jours.</li>
+</ul>
+<p>Après la suppression, les renseignements disparaissent immédiatement de nos systèmes actifs. Les copies de sauvegarde sont écrasées dans un délai de 7 jours et ne sont jamais utilisées entre-temps. Nous ne pouvons pas supprimer le contenu que votre partenaire a déjà capturé à l'écran ou enregistré.</p>
+<h2 id="7-sécurité">7. Sécurité</h2>
+<ul>
+<li>Tout le trafic entre votre téléphone et nos serveurs est chiffré.</li>
+<li>Les identifiants de connexion sont conservés dans l'espace de stockage sécurisé de votre téléphone; les données particulièrement sensibles sont chiffrées séparément sur nos serveurs.</li>
+<li>Chaque fois que des renseignements de position sont lus, nous vérifions de nouveau le jumelage en cours et votre consentement. Une notification que vous avez déjà reçue ne permet pas d'ouvrir des détails de position après une suspension ou l'annulation du jumelage.</li>
+<li>Un compte ne peut être connecté que sur un seul téléphone à la fois.</li>
+<li>Dans le sélecteur d'apps, l'application n'affiche qu'un écran vide aux couleurs de la marque.</li>
+<li>Sweetdot n'a ni icône cachée, ni déguisement, ni mode silencieux.</li>
+<li>Seuls quelques membres autorisés de notre personnel peuvent accéder à nos serveurs, et les accès sont consignés.</li>
+</ul>
+<p>Les renseignements sont chiffrés en transit entre l'application et nos serveurs; ils ne sont pas chiffrés de bout en bout. Si un incident de confidentialité vous touche, nous vous en aviserons et nous en aviserons l'autorité compétente, comme l'exige la loi de votre pays.</p>
+<h2 id="8-vos-droits-et-vos-choix">8. Vos droits et vos choix</h2>
+<p>Vous pouvez faire tout ce qui suit dans l'application, et la plupart de ces actions prennent effet immédiatement :</p>
+<ul>
+<li><strong>Voir et corriger votre surnom et votre photo</strong> : panneau latéral &gt; My profile (Mon profil).</li>
+<li><strong>Voir ou arrêter ce que vous partagez</strong> : panneau latéral &gt; Location sharing (Partage de position).</li>
+<li><strong>Supprimer votre parcours</strong> : panneau latéral &gt; Location sharing &gt; Delete all trail history (Supprimer tout l'historique du parcours).</li>
+<li><strong>Effacer les conversations avec l'assistant IA</strong> : dans l'assistant, ou maintenez le doigt sur un message pour le supprimer.</li>
+<li><strong>Voir, modifier ou supprimer les entrées du Carnet et l'usage qui en a été fait</strong> : la page de l'assistant &gt; Notebook (Carnet).</li>
+<li><strong>Exporter vos données</strong> : panneau latéral &gt; Privacy &amp; data &gt; Export my data (Confidentialité et données &gt; Exporter mes données). Votre exportation comprend toutes vos propres données. Elle ne comprend jamais la position ni le contenu privé de votre partenaire.</li>
+<li><strong>Retirer votre consentement</strong> : désactivez l'élément dans l'application ou dans les réglages de votre iPhone. Nous cessons le traitement et supprimons les copies correspondantes sur nos serveurs, sauf les dossiers que nous devons conserver (section 6). Cela ne change rien au traitement effectué avant le retrait.</li>
+<li><strong>Annuler le jumelage</strong> : panneau latéral &gt; Privacy &amp; data &gt; Unpair (Annuler le jumelage). Prend effet immédiatement, sans accord nécessaire.</li>
+<li><strong>Supprimer votre compte</strong> : panneau latéral &gt; Account &amp; security &gt; Delete account (Compte et sécurité &gt; Supprimer le compte); voir la section 9.</li>
+<li><strong>Demandes relatives à la vie privée</strong> : pour toute autre demande, par exemple l'accès aux renseignements que nous détenons à votre sujet, une copie dans un format portable, une rectification ou une suppression, allez à panneau latéral &gt; Privacy &amp; data &gt; Privacy &amp; account help (Aide sur la confidentialité et le compte) ou écrivez à <a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a>.</li>
+</ul>
+<p>Nous répondons dans un délai de 30 jours, ou plus tôt si votre loi l'exige. Nous pourrions devoir confirmer qu'il s'agit bien de vous, au moyen de votre compte connecté. Vous ne subirez aucun traitement différent pour avoir exercé vos droits.</p>
+<p><strong>Révision.</strong> Si nous refusons votre demande relative à la vie privée ou n'y donnons pas suite, vous pouvez demander une révision une fois, à partir de la demande, dans « Privacy &amp; account help ». Nous répondons aux demandes de révision dans un délai de 60 jours et expliquons le résultat.</p>
+<p><strong>Votre autorité de protection de la vie privée.</strong> Vous pouvez aussi porter plainte auprès de l'autorité de protection de la vie privée dont vous relevez : aux États-Unis, le procureur général de votre État; au Canada, le Commissariat à la protection de la vie privée du Canada (et, au Québec, la Commission d'accès à l'information); en Australie, l'Office of the Australian Information Commissioner; en Nouvelle-Zélande, l'Office of the Privacy Commissioner; à Singapour, la Personal Data Protection Commission.</p>
+<h2 id="9-annulation-du-jumelage-et-suppression-de-votre-compte">9. Annulation du jumelage et suppression de votre compte</h2>
+<p><strong>Annulation du jumelage</strong></p>
+<ul>
+<li>Dès que vous annulez le jumelage, chaque personne perd l'accès à tous les renseignements de position de l'autre (position en direct, parcours, adresse, batterie, arrivées et départs, déplacements, lieux des signes de vie).</li>
+<li>Votre clavardage et vos souvenirs sont conservés pendant 30 jours pour que chaque personne puisse exporter sa propre partie, puis ils sont supprimés. Les fiches de position dans les conversations exportées ne contiennent ni coordonnées géographiques ni adresses.</li>
+<li>Vos conversations avec l'assistant et votre Carnet restent sur votre téléphone et vous appartiennent. Les entrées que vous avez partagées avec votre partenaire sont supprimées de nos serveurs à l'annulation du jumelage.</li>
+<li>L'Adhésion appartient à la personne qui l'a démarrée, avec le temps restant. Vous pouvez faire un jumelage avec quelqu'un d'autre immédiatement.</li>
+</ul>
+<p><strong>Suppression de votre compte</strong></p>
+<ul>
+<li>Après votre demande de suppression de compte, un délai de réflexion de 15 jours s'applique. Pendant ce délai, vous pouvez annuler la suppression et conserver votre compte. Votre partenaire ne peut plus voir votre position dès le moment de votre demande. Les entrées du Carnet que vous avez partagées sont supprimées immédiatement, et votre consentement à l'égard de l'assistant est retiré.</li>
+<li>À la fin du délai de réflexion, nous supprimons ou anonymisons vos renseignements personnels, sauf les dossiers que la loi nous oblige à conserver et les relevés d'infractions à nos règles jusqu'à la fin de leurs 6 mois. Les données de l'assistant sur votre téléphone sont supprimées immédiatement; sur les autres téléphones que vous avez utilisés, elles le sont à la prochaine ouverture de Sweetdot.</li>
+<li><strong>La suppression de votre compte n'annule pas votre abonnement auprès d'Apple.</strong> Apple peut continuer de vous facturer pendant le délai de réflexion et après la suppression de votre compte, et nous n'enverrons pas de rappels de facturation. Annulez-le d'abord dans les abonnements de votre compte Apple, au moins 24 heures avant son renouvellement.</li>
+<li>Si vous avez utilisé Connexion avec Apple, nous révoquons aussi l'accès de Sweetdot à votre connexion Apple, et nous réessayons en cas d'échec.</li>
+</ul>
+<h2 id="10-adultes-seulement">10. Adultes seulement</h2>
+<p>Sweetdot s'adresse uniquement aux personnes de 18 ans et plus. Si vous avez moins de 18 ans, vous ne pouvez pas vous inscrire. Si nous apprenons qu'un compte appartient à une personne de moins de 18 ans, par exemple parce qu'elle le dit à l'assistant, nous désactivons le compte immédiatement et supprimons ses renseignements dans un délai de 30 jours. La personne titulaire du compte peut demander une révision une fois pendant ces 30 jours, et nous répondons dans un délai de 7 jours. Si une demande de révision est toujours en cours à la date de suppression, nous attendons son résultat. Pendant la désactivation, seuls fonctionnent les demandes relatives à la vie privée, la demande de révision, la déconnexion, les demandes d'aide « I'm in danger » et l'appel au numéro d'urgence local.</p>
+<h2 id="11-modification-de-la-présente-politique">11. Modification de la présente politique</h2>
+<p>Nous vous aviserons dans l'application avant l'entrée en vigueur d'une mise à jour. Si une mise à jour suppose de recueillir de nouveaux renseignements, de les utiliser à une nouvelle fin ou de les communiquer d'une nouvelle façon, nous vous demanderons de nouveau votre consentement.</p>
+<h2 id="12-renseignements-propres-à-certains-endroits">12. Renseignements propres à certains endroits</h2>
+<p><strong>États-Unis.</strong> La présente section complète la politique pour les personnes qui résident en Californie, au Colorado, au Connecticut, en Virginie, en Utah, au Texas, en Oregon et dans les autres États dotés de lois générales sur la protection de la vie privée.</p>
+<ul>
+<li><em>Catégories recueillies au cours des 12 derniers mois</em> : identifiants (identifiant de compte, adresse courriel, identifiants d'appareil et de notification poussée, adresse IP); dossiers clients (surnom, photo); renseignements commerciaux (achats de l'Adhésion); activité sur Internet ou sur un réseau électronique (requêtes de l'application et codes d'erreur); géolocalisation précise (sensible); contenu audio et photos que vous envoyez; inférences : aucune.</li>
+<li><em>Sources</em> : vous, votre appareil, votre partenaire (pour ce qui est partagé avec vous) et Apple.</li>
+<li><em>Fins</em> : fournir les fonctions que vous avez demandées, assurer la sécurité, corriger les problèmes et respecter nos obligations légales, comme il est décrit ci-dessus.</li>
+<li><em>Vente et communication</em> : nous ne vendons pas de renseignements personnels et ne les communiquons pas à des fins de publicité comportementale intercontextuelle, et nous ne l'avons pas fait au cours des 12 derniers mois. Nous traitons un signal Global Privacy Control comme une demande de ne pas vendre ni communiquer vos renseignements, ce que nous respectons déjà.</li>
+<li><em>Renseignements personnels sensibles</em> : nous n'utilisons la géolocalisation précise et le contenu des messages que pour fournir les fonctions que vous avez demandées; le droit d'en limiter l'utilisation ne s'applique donc pas au-delà.</li>
+<li><em>Vos droits</em> : le droit de savoir et d'accéder, de faire supprimer, de faire corriger, d'obtenir une copie portable, de refuser la vente, la communication, la publicité ciblée et le profilage (nous ne faisons rien de tout cela) et de demander une révision. Vous pouvez passer par un mandataire autorisé; nous demanderons une preuve au mandataire et pourrions vous demander de confirmer la demande.</li>
+<li><em>Données de santé des consommateurs (Washington, Nevada et lois semblables)</em> : nous n'avons pas l'intention de recueillir de données de santé. Les questions de santé posées à l'assistant sont bloquées et ne sont ni stockées ni transmises au fournisseur du modèle.</li>
+</ul>
+<p><strong>Canada.</strong> Nous traitons les renseignements personnels conformément à la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) et aux lois provinciales applicables. Notre responsable de la protection des renseignements personnels (titre : Privacy Officer) : Privacy Officer, Shanghai Pellucid Information Technology Co., Ltd., <a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a>. Si vous résidez au Québec : la présente politique est offerte en français dans l'application et sur notre site Web.</p>
+<p><strong>Australie.</strong> Nous traitons les renseignements personnels conformément aux Australian Privacy Principles (principes australiens de protection de la vie privée). Les destinataires à l'étranger sont décrits aux sections 4 et 5. Vous pouvez demander l'accès à vos renseignements ou leur rectification, et vous pouvez porter plainte d'abord auprès de nous, puis auprès de l'OAIC.</p>
+<p><strong>Nouvelle-Zélande.</strong> Nous traitons les renseignements personnels conformément à la Privacy Act 2020. Vous pouvez demander l'accès à vos renseignements ou leur rectification, et vous pouvez porter plainte auprès de nous, puis auprès du Privacy Commissioner.</p>
+<p><strong>Singapour.</strong> Nous traitons les données personnelles conformément à la Personal Data Protection Act. Notre responsable de la protection des données (Data Protection Officer) : <a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a>.</p>
+<h2 id="13-nous-joindre">13. Nous joindre</h2>
+<ul>
+<li>Dans l'application : panneau latéral &gt; Privacy &amp; data &gt; Privacy &amp; account help (Confidentialité et données &gt; Aide sur la confidentialité et le compte)</li>
+<li>Courriel : <a href="mailto:hello@sweetdot.app">hello@sweetdot.app</a></li>
+<li>Poste : Shanghai Pellucid Information Technology Co., Ltd., Room 211, No. 1-2, Lane 1398, Shenchang Road, Minhang District, Shanghai 201107, China</li>
+</ul>
+
+  </article>
+</main>
+<footer><div class="wrap">
+  <p><strong>Shanghai Pellucid Information Technology Co., Ltd.</strong></p>
+  <p>Room 211, No. 1-2, Lane 1398, Shenchang Road, Minhang District, Shanghai 201107, China</p>
+  <p>Questions : <span class="mail">hello@sweetdot.app</span></p>
+  <p>Sweetdot n'est pas un service d'urgence. En cas d'urgence, composez le numéro d'urgence local.</p>
+</div></footer>
+</body>
+</html>
